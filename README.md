@@ -95,8 +95,8 @@ The persistence layer uses a normalized two-table relational schema:
 
 ```bash
 # Clone the repository
-git clone -b webImplementation https://github.com
-cd driver-assignment
+git clone -b webImplementation https://github.com/siddhantdhandore/driver-assignment
+
 
 # Start the Spring Boot server
 ./mvnw spring-boot:run
@@ -147,7 +147,7 @@ Or run `Application` from your IDE and type the input into the console.
 
 ## REST API Reference
 
-### Create Assignment Batch
+### 1. Create Assignment Batch
 - **Endpoint:** `POST /api/assignments` *(adjust path if mapped to `/assignments` in `DriverAssignmentController`)*
 - **Request Body:**
 ```json
@@ -181,11 +181,11 @@ Or run `Application` from your IDE and type the input into the console.
 }
 ```
 
-### Get All Assignment Batches
+### 2. Get All Assignment Batches
 - **Endpoint:** `GET /api/assignments`
 - **Response:** Returns all persisted batches and their associated customer orders.
 
-### Get Assignment Batch by ID
+### 3. Get Assignment Batch by ID
 - **Endpoint:** `GET /api/assignments/{batchId}`
 - **Response:** Returns the batch matching `batchId`, or `404 Not Found` if missing.
 
