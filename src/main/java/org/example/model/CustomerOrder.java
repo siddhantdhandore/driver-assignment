@@ -1,6 +1,12 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.UUID;
 
 @Entity
 @Table(
@@ -10,6 +16,10 @@ import jakarta.persistence.*;
                 columnNames = {"batch_id", "customer_number"}
         )
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CustomerOrder {
 
     @Id
@@ -17,50 +27,19 @@ public class CustomerOrder {
     private Long id;
 
     @Column(nullable = false)
-    private int customerNumber;
+    private UUID batchId;
 
     @Column(nullable = false)
-    private int arrivalTime;
+    private Integer customerNumber;
 
     @Column(nullable = false)
-    private int deliveryTime;
+    private Integer arrivalTime;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "driver_id")
-    private Driver driver;
+    @Column(nullable = false)
+    private Integer deliveryTime;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "batch_id", nullable = false)
-    private AssignmentBatch batch;
+    @Column() // driver can be null
+    private Integer driverNumber;
 
-    protected CustomerOrder() {
-    }
 
-    public CustomerOrder(int customerNumber, int arrivalTime, int deliveryTime,
-                         Driver driver) {
-        this.customerNumber = customerNumber;
-        this.arrivalTime = arrivalTime;
-        this.deliveryTime = deliveryTime;
-        this.driver = driver;
-    }
-
-    void setBatch(AssignmentBatch batch) {
-        this.batch = batch;
-    }
-
-    public int getCustomerNumber() {
-        return customerNumber;
-    }
-
-    public int getArrivalTime() {
-        return arrivalTime;
-    }
-
-    public int getDeliveryTime() {
-        return deliveryTime;
-    }
-
-    public Driver getDriver() {
-        return driver;
-    }
 }
