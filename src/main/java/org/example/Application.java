@@ -13,13 +13,13 @@ public class Application {
         int numberOfDrivers = Integer.parseInt(input1[1].trim());
 
 
-        List<List<Integer>> orders = new ArrayList<>();
+        int[][] orders = new int[numberOfCustomers][2];
         for (int i = 0; i < numberOfCustomers; i++) {
             String[] input = scan.nextLine()
                     .split(",");
             int orderArrivalTime = Integer.parseInt(input[0].trim());
             int orderDeliveryTime = Integer.parseInt(input[1].trim());
-            orders.add(List.of(orderArrivalTime, orderDeliveryTime));
+            orders[i] = new int[]{orderArrivalTime, orderDeliveryTime};
         }
 
         List<String> output = assignOrders(orders, numberOfDrivers);
@@ -27,20 +27,20 @@ public class Application {
 
     }
 
-    public static List<String> assignOrders(List<List<Integer>> orders, int numberOfDrivers) {
+    public static List<String> assignOrders(int[][] orders, int numberOfDrivers) {
         List<String> orderResponses = new ArrayList<>();
         int[] driverAvailabilityArray = new int[numberOfDrivers];
 
-        for (int i = 0; i < orders.size(); i++) {
-            String orderResponse = getOrderResponse(orders.get(i), i + 1, driverAvailabilityArray);
+        for (int i = 0; i < orders.length; i++) {
+            String orderResponse = getOrderResponse(orders[i], i + 1, driverAvailabilityArray);
             orderResponses.add(orderResponse);
         }
         return orderResponses;
     }
 
-    public static String getOrderResponse(List<Integer> order, int orderId, int[] driverAvailabilityArray) {
-        int orderArrivalTime = order.get(0);
-        int orderDeliveryTime = order.get(1);
+    public static String getOrderResponse(int[] order, int orderId, int[] driverAvailabilityArray) {
+        int orderArrivalTime = order[0];
+        int orderDeliveryTime = order[1];
 
         for (int j = 0; j < driverAvailabilityArray.length; j++) {
             int driverAvailabilityTime = driverAvailabilityArray[j];
