@@ -128,6 +128,15 @@ C5 - D2
 C6 - No Food :-(
 ```
 
+Compile and run from the project root (adjust the source path to your layout):
+
+```bash
+javac -d out src/main/java/org/example/ConsoleApplication.java
+java -cp out org.example.ConsoleApplication < input.txt
+```
+
+Or run `Application` from your IDE and type the input into the console.
+
 ### 3. Run Unit Tests
 
 ```bash
