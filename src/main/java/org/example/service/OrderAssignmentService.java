@@ -1,41 +1,36 @@
 package org.example.service;
 
-import org.springframework.stereotype.Component;
-
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.OptionalInt;
 
-@Component
 public class OrderAssignmentService {
 
-    public List<List<Integer>> assignOrders(int[][] orders, int numberOfDrivers) {
-        List<List<Integer>> responses = new ArrayList<>();
+    public List<AssignmentResult> assignOrders(OrderInput orders, int numberOfDrivers) {
+        List<AssignmentResult> responses = new ArrayList<>();
         int[] driverAvailability = new int[numberOfDrivers];
-
-        for (int i = 0; i < orders.length; i++) {
-            List<Integer> response = assignOrder(orders[i], i + 1, driverAvailability);
+        if (orders == null){
+            return null;
+        }
+        for (int i = 0; i < orders.size(); i++) {
+            AssignmentResult response = assignOrder(orders.getArrivalTime(i), orders.getDeliveryTime(i), orders.getCustomerNumber(i), driverAvailability);
             responses.add(response);
         }
 
         return responses;
     }
 
-    private List<Integer> assignOrder(int[] order, int orderId, int[] driverAvailability) {
-
-        int arrivalTime = order[0];
-        int deliveryTime = order[1];
+    private AssignmentResult assignOrder(int arrivalTime, int deliveryTime, int customerId, int[] driverAvailability) {
 
         OptionalInt availableDriver = findAvailableDriver(arrivalTime, driverAvailability);
 
         if (availableDriver.isEmpty()) {
-            return Arrays.asList(orderId, null);
+            return new AssignmentResult(customerId, null, AssignmentStatus.NO_DRIVER_AVAILABLE);
         }
 
         driverAvailability[availableDriver.getAsInt()] = arrivalTime + deliveryTime;
-        return List.of(orderId, availableDriver.getAsInt() + 1);
+        return new AssignmentResult(customerId, availableDriver.getAsInt() + 1, AssignmentStatus.ASSIGNED);
     }
 
     private OptionalInt findAvailableDriver(int arrivalTime, int[] driverAvailability) {

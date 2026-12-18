@@ -1,12 +1,11 @@
-package org.example.model;
+package org.example.web.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.util.UUID;
+import org.example.service.AssignmentStatus;
 
 @Entity
 @Table(
@@ -26,20 +25,23 @@ public class CustomerOrder {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private UUID batchId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "batch_id", nullable = false)
+    private AssignmentBatch batch;
 
-    @Column(nullable = false)
+    @Column(name = "customer_number", nullable = false)
     private Integer customerNumber;
 
-    @Column(nullable = false)
+    @Column(name = "arrival_time", nullable = false)
     private Integer arrivalTime;
 
-    @Column(nullable = false)
+    @Column(name = "delivery_time", nullable = false)
     private Integer deliveryTime;
 
-    @Column() // driver can be null
+    @Column(name = "driver_number") // driver can be null
     private Integer driverNumber;
 
-
+    @Column(name = "assignment_status") // status can be null if needed
+    @Enumerated(EnumType.STRING)
+    private AssignmentStatus assignmentStatus;
 }

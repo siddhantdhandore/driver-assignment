@@ -1,15 +1,17 @@
-package org.example.controller;
+package org.example.web.controller;
 
 
-import org.example.dto.AssignmentRequest;
-import org.example.dto.AssignmentResponse;
-import org.example.service.AssignmentApplicationService;
+import org.example.web.dto.AssignmentRequest;
+import org.example.web.dto.AssignmentResponse;
+import org.example.web.service.AssignmentApplicationService;
 
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/assignments")
@@ -32,15 +34,12 @@ public class DriverAssignmentController {
                 .body(response);
     }
 
-//    // Retrieve an existing assignment
-//    @GetMapping("/{id}")
-//    public ResponseEntity<AssignmentResponse> getAssignment(
-//            @PathVariable Long id
-//    ) {
-//
-//        AssignmentResponse response =
-//                assignmentService.getAssignment(id);
-//
-//        return ResponseEntity.ok(response);
-//    }
+    // Retrieve an existing assignment
+    @GetMapping()
+    public ResponseEntity<List<AssignmentResponse>> getAllAssignments() {
+
+        List<AssignmentResponse> response = assignmentApplicationService.getAllAssignments();
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }

@@ -1,4 +1,4 @@
-package org.example.dto;
+package org.example.web.dto;
 
 import jakarta.validation.constraints.Min;
 
