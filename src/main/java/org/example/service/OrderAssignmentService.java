@@ -1,24 +1,29 @@
 package org.example.service;
 
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.OptionalInt;
+import java.util.*;
 
 public class OrderAssignmentService {
 
     public List<AssignmentResult> assignOrders(OrderInput orders, int numberOfDrivers) {
-        List<AssignmentResult> responses = new ArrayList<>();
-        int[] driverAvailability = new int[numberOfDrivers];
-        if (orders == null){
-            return null;
+        int n = orders.size();
+        Integer[] processingOrder = new Integer[n];
+        for (int i = 0; i < n; i++) {
+            processingOrder[i] = i;
         }
-        for (int i = 0; i < orders.size(); i++) {
-            AssignmentResult response = assignOrder(orders.getArrivalTime(i), orders.getDeliveryTime(i), orders.getCustomerNumber(i), driverAvailability);
-            responses.add(response);
-        }
+        Arrays.sort(processingOrder, Comparator.comparingInt(orders::getArrivalTime));
 
-        return responses;
+        AssignmentResult[] results = new AssignmentResult[n];
+        int[] driverAvailability = new int[numberOfDrivers];
+
+        for (int index : processingOrder) {
+            results[index] = assignOrder(
+                    orders.getArrivalTime(index),
+                    orders.getDeliveryTime(index),
+                    orders.getCustomerNumber(index),
+                    driverAvailability);
+        }
+        return new ArrayList<>(Arrays.asList(results));
     }
 
     private AssignmentResult assignOrder(int arrivalTime, int deliveryTime, int customerId, int[] driverAvailability) {

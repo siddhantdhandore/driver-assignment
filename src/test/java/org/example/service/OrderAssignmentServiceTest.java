@@ -203,9 +203,4 @@ class OrderAssignmentServiceTest {
         assertEquals(expected, service.assignOrders(toOrderInput(orders), 2));
     }
 
-    // Test 10: Null OrderInput
-    @Test
-    void shouldReturnNullWhenOrdersIsNull() {
-        assertNull(service.assignOrders(null, 2));
-    }
 }

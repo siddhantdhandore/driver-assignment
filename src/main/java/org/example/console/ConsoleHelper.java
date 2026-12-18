@@ -21,6 +21,8 @@ public class ConsoleHelper {
 
             String[] input = scanner.nextLine().split(",");
 
+            validateInputString(input);
+
             int arrivalTime = Integer.parseInt(input[0].trim());
             int deliveryTime = Integer.parseInt(input[1].trim());
 
@@ -30,6 +32,12 @@ public class ConsoleHelper {
             orders[i][1] = deliveryTime;
         }
         return orders;
+    }
+
+    private static void validateInputString(String[] input) {
+        if (input.length != 2){
+            throw new IllegalArgumentException("Invalid input provided");
+        }
     }
 
     private static void validateOrderTimes(int arrivalTime, int deliveryTime) {
