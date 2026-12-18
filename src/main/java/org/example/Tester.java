@@ -19,7 +19,14 @@ public class Tester {
         queue.add(new int[]{20,3});
         queue.add(new int[]{25,2});
         queue.add(new int[]{20,4});
+        queue.add(new int[]{25,2});
+        queue.add(new int[]{20,4});
 
-        queue.forEach(x -> System.out.println(Arrays.toString(x)));
+        System.out.println("queue.poll(1) = " + Arrays.toString(queue.poll()));
+        System.out.println("queue.poll(2) = " + Arrays.toString(queue.poll()));
+        System.out.println("queue.poll(3) = " + Arrays.toString(queue.poll()));
+        System.out.println("queue.poll(4) = " + Arrays.toString(queue.poll()));
+        System.out.println("queue.poll(5) = " + Arrays.toString(queue.poll()));
+        System.out.println("queue.poll(6) = " + Arrays.toString(queue.poll()));
     }
 }
