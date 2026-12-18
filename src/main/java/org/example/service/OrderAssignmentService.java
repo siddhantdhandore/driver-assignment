@@ -6,19 +6,19 @@ import java.util.OptionalInt;
 
 public class OrderAssignmentService {
 
-    public List<String> assignOrders(int[][] orders, int numberOfDrivers) {
-        List<String> responses = new ArrayList<>();
+    public List<List<Integer>> assignOrders(int[][] orders, int numberOfDrivers) {
+        List<List<Integer>> responses = new ArrayList<>();
         int[] driverAvailability = new int[numberOfDrivers];
 
         for (int i = 0; i < orders.length; i++) {
-            String response = assignOrder(orders[i], i + 1, driverAvailability);
+            List<Integer> response = assignOrder(orders[i], i + 1, driverAvailability);
             responses.add(response);
         }
 
         return responses;
     }
 
-    private String assignOrder(int[] order, int orderId, int[] driverAvailability) {
+    private List<Integer> assignOrder(int[] order, int orderId, int[] driverAvailability) {
 
         int arrivalTime = order[0];
         int deliveryTime = order[1];
@@ -26,12 +26,11 @@ public class OrderAssignmentService {
         OptionalInt availableDriver = findAvailableDriver(arrivalTime, driverAvailability);
 
         if (availableDriver.isEmpty()) {
-            return String.format("C%d - No Food :-(", orderId);
+            return List.of(orderId, null);
         }
 
         driverAvailability[availableDriver.getAsInt()] = arrivalTime + deliveryTime;
-
-        return String.format("C%d - D%d", orderId, availableDriver.getAsInt() + 1);
+        return List.of(orderId, availableDriver.getAsInt() + 1);
     }
 
     private OptionalInt findAvailableDriver(int arrivalTime, int[] driverAvailability) {
