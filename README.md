@@ -39,7 +39,7 @@ C6 - No Food :-(
 Compile and run from the project root (adjust the source path to your layout):
 
 ```bash
-javac -d out src/main/java/org/example/Application.java
+javac -d out src/main/java/org/example/ConsoleApplication.java
 java -cp out org.example.Application < input.txt
 ```
 
