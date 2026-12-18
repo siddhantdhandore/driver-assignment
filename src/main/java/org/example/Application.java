@@ -8,15 +8,14 @@ import java.util.Scanner;
 public class Application {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
-        int numberOfCustomers = scan.nextInt();
-        int numberOfDrivers = scan.nextInt();
+        String[] input1 = scan.nextLine().split(",");
+        int numberOfCustomers = Integer.parseInt(input1[0]);
+        int numberOfDrivers = Integer.parseInt(input1[1]);
 
-        scan.nextLine();
 
         List<List<Integer>> orders = new ArrayList<>();
         for (int i = 0; i < numberOfCustomers; i++) {
-            String[] input = scan.nextLine()
-                    .split(",");
+            String[] input = scan.nextLine().split(",");
             int orderArrivalTime = Integer.parseInt(input[0]);
             int orderDeliveryTime = Integer.parseInt(input[1]);
             orders.add(List.of(orderArrivalTime, orderDeliveryTime));
@@ -39,12 +38,12 @@ public class Application {
             if (earliestDriver != null && orderArrivalTime >= earliestDriver[0]) {
                 driverQueue.poll();
                 int driverId = earliestDriver[1];
-                System.out.printf("C%d -> D%d%n", i + 1, driverId);
+                System.out.printf("C%d - D%d%n", i + 1, driverId);
 
                 earliestDriver[0] = orderArrivalTime + orderTravelTime;
                 driverQueue.add(earliestDriver);
             } else {
-                System.out.printf("C%d -> No Food%n", i + 1);
+                System.out.printf("C%d - No Food :-(%n", i + 1);
             }
         }
     }
