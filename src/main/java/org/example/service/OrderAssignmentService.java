@@ -1,9 +1,13 @@
 package org.example.service;
 
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalInt;
 
+@Component
 public class OrderAssignmentService {
 
     public List<List<Integer>> assignOrders(int[][] orders, int numberOfDrivers) {
