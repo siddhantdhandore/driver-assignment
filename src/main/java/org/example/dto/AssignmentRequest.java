@@ -1,4 +1,4 @@
-package org.example.model;
+package org.example.dto;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
