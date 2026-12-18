@@ -54,7 +54,7 @@ public class OrderAssignmentService {
             int deliveryTime,
             int[] driverAvailability) {
 
-        driverAvailability[driverIndex] = (int) arrivalTime + deliveryTime;
+        driverAvailability[driverIndex] = arrivalTime + deliveryTime;
     }
 
     private void validateInput(int[][] orders, int numberOfDrivers) {
