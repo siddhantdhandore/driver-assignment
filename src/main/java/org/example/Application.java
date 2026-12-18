@@ -15,7 +15,8 @@ public class Application {
 
         List<List<Integer>> orders = new ArrayList<>();
         for (int i = 0; i < numberOfCustomers; i++) {
-            String[] input = scan.nextLine().split(",");
+            String[] input = scan.nextLine()
+                    .split(",");
             int orderArrivalTime = Integer.parseInt(input[0]);
             int orderDeliveryTime = Integer.parseInt(input[1]);
             orders.add(List.of(orderArrivalTime, orderDeliveryTime));
@@ -34,19 +35,17 @@ public class Application {
             int orderArrivalTime = order.get(0);
             int orderTravelTime = order.get(1);
 
-            int[] driver = driverQueue.poll();
+            int[] earliestDriver = driverQueue.peek();
+            if (earliestDriver != null && orderArrivalTime >= earliestDriver[0]) {
+                driverQueue.poll();
+                int driverId = earliestDriver[1];
+                System.out.printf("C%d -> D%d%n", i + 1, driverId);
 
-            if (driver != null) {
-                int driverAvailableAt = driver[0];
-                int driverId = driver[1];
-                if (orderArrivalTime >= driverAvailableAt) {
-                    System.out.printf("C%d -> D%d%n", i + 1, driverId);
-                    driver[0] = orderArrivalTime + orderTravelTime;
-                    driverQueue.add(driver);
-                    continue;
-                }
+                earliestDriver[0] = orderArrivalTime + orderTravelTime;
+                driverQueue.add(earliestDriver);
+            } else {
+                System.out.printf("C%d -> No Food%n", i + 1);
             }
-            System.out.printf("C%d -> No Food%n", i + 1);
         }
     }
 
