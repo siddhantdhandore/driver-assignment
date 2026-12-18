@@ -1,6 +1,7 @@
 package org.example.web.service;
 
 import org.example.service.AssignmentResult;
+import org.example.web.exception.AssignmentNotFoundException;
 import org.example.web.model.AssignmentBatch;
 import org.example.web.model.ListOrderInput;
 import org.example.service.OrderAssignmentService;
@@ -63,6 +64,13 @@ public class AssignmentApplicationService {
         return assignmentBatchRepository.findAll().stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public AssignmentResponse getAssignmentById(UUID batchId) {
+        AssignmentBatch assignmentBatch = assignmentBatchRepository.findByBatchId(batchId)
+                .orElseThrow(() -> new AssignmentNotFoundException(batchId));
+        return toResponse(assignmentBatch);
     }
 
     private AssignmentResponse toResponse(AssignmentBatch batch) {
