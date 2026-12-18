@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/assignments")
@@ -34,11 +35,20 @@ public class DriverAssignmentController {
                 .body(response);
     }
 
-    // Retrieve an existing assignment
+    // Retrieve all assignments
     @GetMapping()
     public ResponseEntity<List<AssignmentResponse>> getAllAssignments() {
 
         List<AssignmentResponse> response = assignmentApplicationService.getAllAssignments();
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    // Retrieve assignment by batchId
+    @GetMapping("/{batchId}")
+    public ResponseEntity<AssignmentResponse> getAllAssignments(@PathVariable UUID batchId) {
+
+        AssignmentResponse response = assignmentApplicationService.getAssignmentById(batchId);
 
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
