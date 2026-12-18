@@ -42,7 +42,6 @@ public class Application {
             orders[i][0] = arrivalTime;
             orders[i][1] = deliveryTime;
         }
-        // todo write code to sort input orders.
         return orders;
     }
 

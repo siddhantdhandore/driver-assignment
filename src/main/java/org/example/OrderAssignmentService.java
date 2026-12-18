@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalInt;
 
 public class OrderAssignmentService {
 
@@ -22,26 +23,26 @@ public class OrderAssignmentService {
         int arrivalTime = order[0];
         int deliveryTime = order[1];
 
-        int availableDriver = findAvailableDriver(arrivalTime, driverAvailability);
+        OptionalInt availableDriver = findAvailableDriver(arrivalTime, driverAvailability);
 
-        if (availableDriver == -1) {
+        if (availableDriver.isEmpty()) {
             return String.format("C%d - No Food :-(", orderId);
         }
 
-        driverAvailability[availableDriver] = arrivalTime + deliveryTime;
+        driverAvailability[availableDriver.getAsInt()] = arrivalTime + deliveryTime;
 
-        return String.format("C%d - D%d", orderId, availableDriver + 1);
+        return String.format("C%d - D%d", orderId, availableDriver.getAsInt() + 1);
     }
 
-    private int findAvailableDriver(int arrivalTime, int[] driverAvailability) {
+    private OptionalInt findAvailableDriver(int arrivalTime, int[] driverAvailability) {
 
         for (int i = 0; i < driverAvailability.length; i++) {
             if (arrivalTime >= driverAvailability[i]) {
-                return i;
+                return OptionalInt.of(i);
             }
         }
 
-        return -1;
+        return OptionalInt.empty();
     }
 
 }
