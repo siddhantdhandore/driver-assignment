@@ -6,11 +6,7 @@ import java.util.List;
 public class OrderAssignmentService {
 
     public List<String> assignOrders(int[][] orders, int numberOfDrivers) {
-
-        validateInput(orders, numberOfDrivers);
-
         List<String> responses = new ArrayList<>();
-
         int[] driverAvailability = new int[numberOfDrivers];
 
         for (int i = 0; i < orders.length; i++) {
@@ -32,7 +28,7 @@ public class OrderAssignmentService {
             return String.format("C%d - No Food :-(", orderId);
         }
 
-        updateDriverAvailability(availableDriver, arrivalTime, deliveryTime, driverAvailability);
+        driverAvailability[availableDriver] = arrivalTime + deliveryTime;
 
         return String.format("C%d - D%d", orderId, availableDriver + 1);
     }
@@ -48,38 +44,4 @@ public class OrderAssignmentService {
         return -1;
     }
 
-    private void updateDriverAvailability(
-            int driverIndex,
-            int arrivalTime,
-            int deliveryTime,
-            int[] driverAvailability) {
-
-        driverAvailability[driverIndex] = arrivalTime + deliveryTime;
-    }
-
-    private void validateInput(int[][] orders, int numberOfDrivers) {
-
-        if (orders == null) {
-            throw new IllegalArgumentException(
-                    "Orders cannot be null");
-        }
-
-        if (numberOfDrivers <= 0) {
-            throw new IllegalArgumentException(
-                    "Number of drivers must be positive");
-        }
-
-        for (int i = 0; i < orders.length; i++) {
-
-            if (orders[i] == null || orders[i].length != 2) {
-                throw new IllegalArgumentException(
-                        "Invalid order data at index " + i);
-            }
-
-            if (orders[i][0] < 0 || orders[i][1] < 0) {
-                throw new IllegalArgumentException(
-                        "Order times cannot be negative at index " + i);
-            }
-        }
-    }
 }

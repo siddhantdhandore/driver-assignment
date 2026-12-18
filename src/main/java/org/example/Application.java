@@ -10,10 +10,10 @@ public class Application {
         Scanner scanner = new Scanner(System.in);
 
         try {
-            int[] configuration = readConfiguration(scanner);
+            String[] config = scanner.nextLine().split(",");
 
-            int numberOfCustomers = configuration[0];
-            int numberOfDrivers = configuration[1];
+            int numberOfCustomers = Integer.parseInt(config[0].trim());
+            int numberOfDrivers = Integer.parseInt(config[1].trim());
 
             int[][] orders = readOrders(scanner, numberOfCustomers);
 
@@ -28,91 +28,28 @@ public class Application {
         }
     }
 
-    private static int[] readConfiguration(Scanner scanner) {
-
-        if (!scanner.hasNextLine()) {
-            throw new IllegalArgumentException("Missing configuration input");
-        }
-
-        String[] input = scanner.nextLine().split(",");
-
-        if (input.length != 2) {
-            throw new IllegalArgumentException(
-                    "Expected input: numberOfCustomers,numberOfDrivers");
-        }
-
-        int numberOfCustomers = parseInteger(input[0], "Customer count");
-        int numberOfDrivers = parseInteger(input[1], "Driver count");
-
-        validateCustomerCount(numberOfCustomers);
-        validateDriverCount(numberOfDrivers);
-
-        return new int[]{numberOfCustomers, numberOfDrivers};
-    }
-
-    private static int[][] readOrders(
-            Scanner scanner, int numberOfCustomers) {
-
+    private static int[][] readOrders(Scanner scanner, int numberOfCustomers) {
         int[][] orders = new int[numberOfCustomers][2];
-
         for (int i = 0; i < numberOfCustomers; i++) {
-
-            if (!scanner.hasNextLine()) {
-                throw new IllegalArgumentException(
-                        "Missing input for order " + (i + 1));
-            }
 
             String[] input = scanner.nextLine().split(",");
 
-            if (input.length != 2) {
-                throw new IllegalArgumentException(
-                        "Order " + (i + 1) + " must contain arrival and delivery time");
-            }
-
-            int arrivalTime = parseInteger(
-                    input[0], "Arrival time for order " + (i + 1));
-
-            int deliveryTime = parseInteger(
-                    input[1], "Delivery time for order " + (i + 1));
+            int arrivalTime = Integer.parseInt(input[0].trim());
+            int deliveryTime = Integer.parseInt(input[1].trim());
 
             validateOrderTimes(arrivalTime, deliveryTime);
 
             orders[i][0] = arrivalTime;
             orders[i][1] = deliveryTime;
         }
-
+        // todo write code to sort input orders.
         return orders;
     }
 
-    private static int parseInteger(String value, String fieldName) {
-        try {
-            return Integer.parseInt(value.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(
-                    fieldName + " must be a valid integer");
-        }
-    }
-
-    private static void validateCustomerCount(int count) {
-        if (count < 0) {
-            throw new IllegalArgumentException(
-                    "Customer count cannot be negative");
-        }
-    }
-
-    private static void validateDriverCount(int count) {
-        if (count <= 0) {
-            throw new IllegalArgumentException(
-                    "Driver count must be greater than zero");
-        }
-    }
-
-    private static void validateOrderTimes(
-            int arrivalTime, int deliveryTime) {
+    private static void validateOrderTimes(int arrivalTime, int deliveryTime) {
 
         if (arrivalTime < 0 || deliveryTime < 0) {
-            throw new IllegalArgumentException(
-                    "Arrival and delivery times cannot be negative");
+            throw new IllegalArgumentException("Arrival and delivery times cannot be negative");
         }
     }
 }
