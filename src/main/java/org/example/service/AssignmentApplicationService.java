@@ -39,15 +39,15 @@ public class AssignmentApplicationService {
 
         List<CustomerOrder> customerOrders = getCustomerOrderEntity(driverAssignments, request, batchId);
         customerOrders = customerOrderRepository.saveAll(customerOrders);
-        return toResponse(batchId, customerOrders, request.numberOfDrivers());
+        return toResponse(batchId, customerOrders, request.numberOfDrivers(), request.numberOfCustomers());
     }
 
-    private AssignmentResponse toResponse(UUID batchId, List<CustomerOrder> customerOrders, int numberOfDrivers) {
+    private AssignmentResponse toResponse(UUID batchId, List<CustomerOrder> customerOrders, int numberOfDrivers, int numberOfCustomers) {
 
         List<OrderAssignmentResponse> orders = customerOrders.stream()
                 .map(order -> new OrderAssignmentResponse(
                         order.getCustomerNumber(),
-                        order.getDriverNumber() == 0
+                        order.getDriverNumber() == null
                                 ? "No Food :-("
                                 : "D" + order.getDriverNumber()
                 ))
@@ -56,7 +56,7 @@ public class AssignmentApplicationService {
         return new AssignmentResponse(
                 batchId,
                 numberOfDrivers,
-                customerOrders.size(),
+                numberOfCustomers,
                 orders
         );
     }
