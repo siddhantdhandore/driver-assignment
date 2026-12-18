@@ -1,9 +1,10 @@
 package org.example.service;
 
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
+
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.OptionalInt;
 
@@ -30,7 +31,7 @@ public class OrderAssignmentService {
         OptionalInt availableDriver = findAvailableDriver(arrivalTime, driverAvailability);
 
         if (availableDriver.isEmpty()) {
-            return List.of(orderId, null);
+            return Arrays.asList(orderId, null);
         }
 
         driverAvailability[availableDriver.getAsInt()] = arrivalTime + deliveryTime;

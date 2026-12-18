@@ -1,6 +1,8 @@
 package org.example;
 
 
+import org.example.service.OrderAssignmentService;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -19,13 +21,20 @@ public class ConsoleApplication {
 
             OrderAssignmentService service = new OrderAssignmentService();
 
-            List<String> output = service.assignOrders(orders, numberOfDrivers);
+            List<List<Integer>> output = service.assignOrders(orders, numberOfDrivers);
 
-            output.forEach(System.out::println);
+            printAssignments(output);
 
         } catch (IllegalArgumentException e) {
             System.err.println("Error: " + e.getMessage());
         }
+    }
+
+    private static void printAssignments(List<List<Integer>> output) {
+        output.forEach(x -> {
+            String message = "C"+x.get(0) + " - " + ((x.get(1) == null) ? "No Food :-(" : x.get(1));
+            System.out.println(message);
+        });
     }
 
     private static int[][] readOrders(Scanner scanner, int numberOfCustomers) {
