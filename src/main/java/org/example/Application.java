@@ -26,43 +26,28 @@ public class Application {
     }
 
     public static void assignOrders(List<List<Integer>> orders, int numberOfDrivers) {
-
-        PriorityQueue<int[]> driverQueue = getDriverQueue(numberOfDrivers);
+        int[] availableAt = new int[numberOfDrivers];
 
         for (int i = 0; i < orders.size(); i++) {
             List<Integer> order = orders.get(i);
             int orderArrivalTime = order.get(0);
-            int orderTravelTime = order.get(1);
+            int orderDeliveryTime = order.get(1);
 
-            int[] earliestDriver = driverQueue.peek();
-            if (earliestDriver != null && orderArrivalTime >= earliestDriver[0]) {
-                driverQueue.poll();
-                int driverId = earliestDriver[1];
-                System.out.printf("C%d - D%d%n", i + 1, driverId);
+            boolean driverAssigned = false;
+            for (int j = 0; j < availableAt.length; j++) {
+                int driverAvailabilityTime = availableAt[j];
+                if (orderArrivalTime >= driverAvailabilityTime) {
+                    availableAt[j] = orderArrivalTime + orderDeliveryTime;
+                    System.out.printf("C%d - D%d%n", i+1, j+1);
+                    driverAssigned = true;
+                    break;
+                }
+            }
 
-                earliestDriver[0] = orderArrivalTime + orderTravelTime;
-                driverQueue.add(earliestDriver);
-            } else {
-                System.out.printf("C%d - No Food :-(%n", i + 1);
+            if (!driverAssigned) {
+                System.out.printf("C%d - No Food :-(%n", i+1);
             }
         }
-    }
-
-    public static PriorityQueue<int[]> getDriverQueue(int numberOfDrivers) {
-        PriorityQueue<int[]> driverQueue = new PriorityQueue<>(Application::compare);
-        for (int i = 0; i < numberOfDrivers; i++) {
-            driverQueue.add(new int[]{0, (i + 1)});
-        }
-        return driverQueue;
-    }
-
-    public static int compare(int[] a, int[] b) {
-        if (a[0] < b[0] || a[0] == b[0] && a[1] < b[1]) {
-            return -1;
-        } else if (a[0] > b[0] || a[0] == b[0] && a[1] > b[1]) {
-            return 1;
-        }
-        return 0;
     }
 
 }
