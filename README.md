@@ -87,6 +87,8 @@ The persistence layer uses a normalized two-table relational schema:
     - `driver_number` (`INT`, Nullable): Assigned driver index (`1..M`), or `NULL` if unassigned.
     - `assignment_status` (`VARCHAR`, Enum): `ASSIGNED` or `NO_DRIVER_AVAILABLE`.
 
+The application creates its tables automatically (Hibernate). **The scripts in sql/ are optional and are not run by the application.** They contain the equivalent schema, sample data and example queries, to be run manually against an empty H2 or MySQL database.
+
 ---
 
 ## How to Run
