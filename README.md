@@ -135,8 +135,8 @@ C6 - No Food :-(
 Compile and run from the project root (adjust the source path to your layout):
 
 ```bash
-javac -d out -sourcepath src/main/java src/main/java/org/example/ConsoleApplication.java
-Get-Content input.txt | java -cp out org.example.ConsoleApp
+javac -d out -sourcepath src/main/java src/main/java/org/example/ConsoleApp.java
+type input.txt | java -cp out org.example.ConsoleApp
 ```
 
 Or run `Application` from your IDE and type the input into the console.
