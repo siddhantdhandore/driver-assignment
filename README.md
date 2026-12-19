@@ -105,6 +105,8 @@ git clone -b webImplementation https://github.com/siddhantdhandore/driver-assign
 ```
 *(Or run `org.example.SpringApplication` directly from IntelliJ IDEA.)*
 
+**(Please enable Lombok Annotation Processing, if running via IntelliJ or other IDE.)**
+
 ### 2. Run as a Console Application
 
 You can run `org.example.ConsoleApplication` from your IDE or via Maven/Java using the included `input.txt`:
