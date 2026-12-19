@@ -9,7 +9,7 @@ import org.example.service.OrderAssignmentService;
 import java.util.List;
 import java.util.Scanner;
 
-public class ConsoleApplication {
+public class ConsoleApp {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

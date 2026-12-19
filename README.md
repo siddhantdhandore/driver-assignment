@@ -103,13 +103,13 @@ git clone -b webImplementation https://github.com/siddhantdhandore/driver-assign
 # Start the Spring Boot server
 ./mvnw spring-boot:run
 ```
-*(Or run `org.example.SpringApplication` directly from IntelliJ IDEA.)*
+*(Or run `org.example.SpringApp` directly from IntelliJ IDEA.)*
 
 **(Please enable Lombok Annotation Processing, if running via IntelliJ or other IDE.)**
 
 ### 2. Run as a Console Application
 
-You can run `org.example.ConsoleApplication` from your IDE or via Maven/Java using the included `input.txt`:
+You can run `org.example.ConsoleApp` from your IDE or via Maven/Java using the included `input.txt`:
 
 **Sample `input.txt`:**
 ```text
@@ -136,7 +136,7 @@ Compile and run from the project root (adjust the source path to your layout):
 
 ```bash
 javac -d out -sourcepath src/main/java src/main/java/org/example/ConsoleApplication.java
-Get-Content input.txt | java -cp out org.example.ConsoleApplication
+Get-Content input.txt | java -cp out org.example.ConsoleApp
 ```
 
 Or run `Application` from your IDE and type the input into the console.
