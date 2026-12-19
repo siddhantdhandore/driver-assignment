@@ -151,6 +151,9 @@ Or run `Application` from your IDE and type the input into the console.
 
 ## REST API Reference
 
+
+BASE_URL - http://localhost:8080/api/assignments
+
 ### 1. Create Assignment Batch
 - **Endpoint:** `POST /api/assignments` *(adjust path if mapped to `/assignments` in `DriverAssignmentController`)*
 - **Request Body:**
